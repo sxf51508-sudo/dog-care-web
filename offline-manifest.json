@@ -1,0 +1,120 @@
+{
+  "version": "dog-care-shell-v12",
+  "files": [
+    {
+      "path": "./",
+      "kind": "html",
+      "sha256": ""
+    },
+    {
+      "path": "./index.html",
+      "kind": "html",
+      "sha256": ""
+    },
+    {
+      "path": "./style.css",
+      "kind": "css",
+      "sha256": "c8ff38ba35dea124b8756c2727dcc3f5d23e5fdc99361a3a1496297a6dc48834"
+    },
+    {
+      "path": "./app.js",
+      "kind": "js",
+      "sha256": "8a121c9d86e0ffd5c805f586fddc428213122f6c59961762ceb09473b18a97c1"
+    },
+    {
+      "path": "./core.js",
+      "kind": "js",
+      "sha256": "0981b3f6d01d999c6f08b4bac4fa1a394397b4c01e33e7ee33f67f2d2a3f614c"
+    },
+    {
+      "path": "./store.js",
+      "kind": "js",
+      "sha256": "b786a9688f995176ef9a1e31bd4f426d73ac2f04eca37cf7402e0a8732f5bcbb"
+    },
+    {
+      "path": "./backup.js",
+      "kind": "js",
+      "sha256": "e111fb067042122b5445b91d12b025fc312bdf8817c621af87f3a1a7c99c7b14"
+    },
+    {
+      "path": "./migration.js",
+      "kind": "js",
+      "sha256": "46d82c8f39c32e8e0ac87d763fae191972b826d4dfe74c115b0922545e86840f"
+    },
+    {
+      "path": "./imaging.js",
+      "kind": "js",
+      "sha256": "9f23a867fa07cba74ef4dbc1e5140f033fa86dad9fcb28bc50d0451a18e77483"
+    },
+    {
+      "path": "./batch.js",
+      "kind": "js",
+      "sha256": "55557a5cc02334619b044fedf1f4b00783cf7479ac119855af7497ed99e06508"
+    },
+    {
+      "path": "./zip.js",
+      "kind": "js",
+      "sha256": "91f02aa3e0d9a8c48369ffd8bdc2db62613d557cfb9d801eef9d6621194a20f3"
+    },
+    {
+      "path": "./manifest.webmanifest",
+      "kind": "json",
+      "sha256": "a728518ea6d058b80ddf45dc94ee949fea84cdcd230ece9325a69329acb0dd89"
+    },
+    {
+      "path": "./icon-192.png",
+      "kind": "png",
+      "sha256": "c63a55dc8c88e8dcfa3e536c220171dbbf99d292c60d05a02bd213681886d01d"
+    },
+    {
+      "path": "./icon-512.png",
+      "kind": "png",
+      "sha256": "99ade9290e073815a1f04487228861ead59dc00f81fb144086c535e724ba4480"
+    },
+    {
+      "path": "./offline-shared.js",
+      "kind": "js",
+      "sha256": "11ff07968faf209908278eef2c6b20593540e846b4409a500460db286760c488"
+    },
+    {
+      "path": "./offline.js",
+      "kind": "js",
+      "sha256": "8f3c6686d1e39366e182ce7c1ed9b3acc988d8df2a02fdb61b5e7f76385d848d"
+    },
+    {
+      "path": "./offline-setup.html",
+      "kind": "html",
+      "sha256": ""
+    },
+    {
+      "path": "./offline-setup.js",
+      "kind": "js",
+      "sha256": "f781bb422644c41f2b80318fc838e66191fa8774f8a92f596bdb37e54694356d"
+    },
+    {
+      "path": "./items-core.js",
+      "kind": "js",
+      "sha256": "9500fe4d125c7bc5743f48b2ba36d4efa72fa0f7684baf4b23895060b1e34f9e"
+    },
+    {
+      "path": "./items.js",
+      "kind": "js",
+      "sha256": "840a041d1c6136d83212d6948afc5b1e81537b4bb753c6c22a5a159ef7cdd486"
+    },
+    {
+      "path": "./checkout-core.js",
+      "kind": "js",
+      "sha256": "5d671ce6957581697dff43c293c4161d2aebb18d857c394583138bc33d2e9d61"
+    },
+    {
+      "path": "./checkout.js",
+      "kind": "js",
+      "sha256": "ce4bd697975358e02661195ce5d6b3bd0475c370c5f877942cd3123aa5885a87"
+    },
+    {
+      "path": "./profiles.js",
+      "kind": "js",
+      "sha256": "06eb675359674e4f303c3798ccd615980ce84294aa696dbd969d6fee663e9db9"
+    }
+  ]
+}

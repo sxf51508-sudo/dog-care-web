@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="dog-care-offline" content="dog-care-shell-v12">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#F5F7FA">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-title" content="犬只护理">
+ <meta name="description" content="犬只入校检查、离校检查、在校护理、到校物品图、离校物品核对与狗狗档案。纯离线本地保存，3:4裁剪旋转，高清JPG拼图导出。">
+ <title>犬只检查与护理</title>
+ <link rel="manifest" href="./manifest.webmanifest">
+ <link rel="apple-touch-icon" href="./icon-192.png">
+ <link rel="icon" href="./icon-192.png">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+ <div class="app">
+  <header class="masthead">
+   <a href="./" id="brand" aria-label="回到首页">
+    <span class="brand-mark">犬</span>
+    <span>犬只检查与护理<small>离线网页版 · 照片及资料仅保存在本机</small></span>
+   </a>
+   <button class="text-button" id="help">使用说明</button>
+  </header>
+  <main id="main"></main>
+  <footer class="site-footer">
+   <span id="connection">本机保存 · 照片不上传</span>
+   <span id="offline-status" role="status" aria-live="polite">离线缓存准备中</span>
+   <button id="offline-retry" class="text-button" hidden>重新尝试缓存</button>
+   <a href="./offline-setup.html">离线检查</a>
+   <span id="offline-detail" class="hint"></span>
+  </footer>
+ </div>
+
+ <dialog id="delete-record-dialog" aria-labelledby="delete-record-title">
+  <h2 id="delete-record-title">移入回收站？</h2>
+  <p><strong id="delete-record-name"></strong> · <span id="delete-record-type"></span><br><span id="delete-record-date" class="hint"></span></p>
+  <p class="delete-warning">记录将移入 30 天回收站，期间可随时恢复。到期或手动永久清理时会自动保护仍被引用的原图。</p>
+  <p class="hint">同一狗狗的其他记录会保留。已保存到手机相册的 JPG 图片不受影响。</p>
+  <div class="button-row">
+   <button type="button" id="delete-record-cancel" class="secondary">取消</button>
+   <button type="button" id="delete-record-confirm" class="danger-button">移入回收站</button>
+  </div>
+  <p id="delete-record-error" role="status" class="hint"></p>
+ </dialog>
+
+ <dialog id="new-dialog">
+  <form id="new-form">
+   <div class="dialog-top">
+    <span class="eyebrow">新建记录</span>
+    <button type="button" class="icon-button" data-close aria-label="关闭">×</button>
+   </div>
+   <h2 id="new-title">入校检查</h2>
+   <label>狗狗名字<input id="dog" name="dog" required maxlength="40" autocomplete="off" list="dog-list" placeholder="例如：buddy"></label>
+   <datalist id="dog-list"></datalist>
+   <label>品种<input id="breed" name="breed" maxlength="60" autocomplete="off" placeholder="例如：金毛"></label>
+   <label>记录日期<input id="record-date" name="date" type="date" required></label>
+   <label>本次入校日期<input id="cycle" name="cycle" type="date" required></label>
+   <p class="hint">同一次入校的检查、护理与物品记录，填写相同入校日期，便于按周期归档查看。</p>
+   <button class="primary wide" type="submit">开始记录 <span>→</span></button>
+  </form>
+ </dialog>
+
+ <dialog id="crop-dialog">
+  <div class="dialog-top">
+   <span class="eyebrow" id="crop-title">调整照片</span>
+   <button type="button" class="icon-button" data-close aria-label="关闭">×</button>
+  </div>
+  <p class="hint">拖动照片或调整滑杆。只改变拼图取景，原图始终保留。</p>
+  <canvas id="crop-canvas" width="600" height="800" aria-label="3比4裁剪预览"></canvas>
+  <div class="crop-controls">
+   <label>放大<input id="zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+   <label>左右<input id="pan-x" type="range" min="-1" max="1" step="0.01" value="0"></label>
+   <label>上下<input id="pan-y" type="range" min="-1" max="1" step="0.01" value="0"></label>
+   <label>旋转<input id="rotation" aria-label="旋转角度" type="range" min="-45" max="45" step="0.1" value="0"><output id="rotation-value">0.0°</output></label>
+  </div>
+  <div class="rotation-actions">
+   <button id="rotate-left" class="secondary">逆时针90°</button>
+   <button id="rotation-reset" class="secondary">重置旋转</button>
+   <button id="rotate-right" class="secondary">顺时针90°</button>
+  </div>
+  <div class="button-row">
+   <button id="crop-reset" class="secondary">居中重置</button>
+   <button id="crop-save" class="primary">保存裁剪</button>
+  </div>
+  <div class="original-row">
+   <span id="original-info" class="hint"></span>
+   <button id="original-open" class="text-button">查看 / 保存原图 ↗</button>
+  </div>
+ </dialog>
+
+ <dialog id="batch-dialog" aria-labelledby="batch-title">
+  <div class="dialog-top">
+   <h2 id="batch-title">全部分组 JPG</h2>
+   <button type="button" id="batch-close" class="icon-button" aria-label="关闭批量导出">×</button>
+  </div>
+  <p id="batch-progress" role="status" class="hint"></p>
+  <p id="batch-summary"></p>
+  <p id="batch-problems" class="error batch-lines"></p>
+  <p id="batch-files" class="hint batch-lines"></p>
+  <button id="batch-stop" class="secondary" hidden>停止生成</button>
+  <div class="button-row">
+   <button id="batch-share" class="primary" disabled>系统分享全部JPG</button>
+   <a id="batch-download" class="secondary" download hidden>打包下载全部JPG</a>
+  </div>
+  <p class="hint">先生成所有符合条件的分组及分张，再点系统分享保存多张图片。若分享不支持，可下载 ZIP 在「文件」中解压。</p>
+ </dialog>
+
+ <dialog id="result-dialog">
+  <div class="dialog-top">
+   <span class="eyebrow" id="result-title">拼图已生成</span>
+   <button type="button" class="icon-button" data-close aria-label="关闭">×</button>
+  </div>
+  <p id="result-info" class="hint"></p>
+  <div id="page-nav" hidden>
+   <button class="secondary" id="previous-page">上一张</button>
+   <span id="page-position" class="hint"></span>
+   <button class="secondary" id="next-page">下一张</button>
+  </div>
+  <img id="result-image" alt="导出的图片预览">
+  <div class="button-row">
+   <button id="share" class="primary">系统分享 / 存储</button>
+   <a id="download" class="secondary" download>下载文件</a>
+  </div>
+  <p id="share-hint" class="hint">iPhone：点系统分享，选择「存储图像」或微信。也可长按上方图片保存。</p>
+  <p id="result-status" role="status" class="hint"></p>
+ </dialog>
+
+ <dialog id="help-dialog">
+  <div class="dialog-top">
+   <h2>使用说明</h2>
+   <button class="icon-button" data-close aria-label="关闭">×</button>
+  </div>
+  <ol>
+   <li>首页六大入口：入校检查、离校检查、在校护理、到校物品图、离校物品核对、狗狗档案。</li>
+   <li>入校/离校检查保留九项文案与五个照片分组；在校护理仅校验实际护理部位。</li>
+   <li>到校物品图支持每件物品多张照片并自动归档；离校物品核对支持关联到校快照、按需拍离校照、新增离校物品、导出对比图/独立离校图及 V1/V2 历史版本。</li>
+   <li>所有照片与档案仅保存在本机浏览器，不上传云端。建议定期通过首页「备份与恢复」导出完整备份文件。</li>
+  </ol>
+  <p>iPhone Safari 分享菜单可选择「添加到主屏幕」，像 App 一样离线使用（Safari 与主屏幕数据分开，请固定使用同一入口）。</p>
+  <button class="secondary wide" id="migration">打开备份与恢复</button>
+  <button class="secondary wide" id="persist">申请保留本机数据</button>
+  <p class="hint" id="storage-info"></p>
+  <p class="hint">v2.0 网页版 · 对齐 Android v0.3.3 完整业务与离校物品核对。</p>
+ </dialog>
+
+ <div id="toast" role="status" aria-live="polite"></div>
+ <script type="module" src="./app.js"></script>
+</body>
+</html>
